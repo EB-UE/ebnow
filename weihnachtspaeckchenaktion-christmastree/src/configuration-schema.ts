@@ -20,9 +20,17 @@ import { JSONSchema7 } from "json-schema";
  */
 export const configurationSchema: JSONSchema7 = {
   properties: {
-    message: {
+    anzeigen: {
       type: "string",
-      title: "message",
+      title: "Soll die Päckchenaktion angezeigt werden?",
+      enum: ["true", "false"],
+      default: "true",
+    },
+    anzahlpaeckchen: {
+      type: "string",
+      title: "Anzahl der Päckchen",
+      pattern: "^\\d*$",
+      default: "0",
     },
   },
 };
@@ -32,7 +40,12 @@ export const configurationSchema: JSONSchema7 = {
  * @see https://rjsf-team.github.io/react-jsonschema-form/docs/api-reference/uiSchema
  */
 export const uiSchema: UiSchema = {
-  message: {
-    "ui:help": "Please enter a message to show",
+  anzeigen: {
+    "ui:enumNames": ["Ja", "Nein"],
+    "ui:help": "Nein: Die Aktion wird im Intranet nicht angezeigt. Im Editor bleibt sie sichtbar.",
+  },
+  anzahlpaeckchen: {
+    "ui:placeholder": "z. B. 42",
+    "ui:help": "Aktuelle Anzahl der gesammelten Päckchen (nur ganze Zahlen). Ziel sind 90 Päckchen.",
   },
 };
