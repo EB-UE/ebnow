@@ -15,44 +15,47 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import { BlockFactory, BlockDefinition, ExternalBlockDefinition, BaseBlock } from "widget-sdk";
-import { WeihnachtspaeckchenaktionChristmastreeProps, WeihnachtspaeckchenaktionChristmastree } from "./weihnachtspaeckchenaktion-christmastree";
+import { WeihnachtspaeckchenProps, Weihnachtspaeckchen } from "./weihnachtspaeckchen";
 import { configurationSchema, uiSchema } from "./configuration-schema";
-import icon from "../resources/weihnachtspaeckchenaktion-christmastree.svg";
-import pkg from '../package.json'
+import icon from "../resources/weihnachtspaeckchen.svg";
+import pkg from "../package.json";
 
 /**
- * Define which attributes are handled by the widget. This should be also reflected in configuration schema
+ * Attribute names are lowercase, because HTML normalises attribute names to lowercase.
+ * They must match the keys of the configuration schema.
  */
-const widgetAttributes: string[] = [
-  'message',
-];
+const widgetAttributes: string[] = ["anzeigen", "anzahlpaeckchen"];
 
 /**
  * This factory creates the class which is registered with the tagname in the `custom element registry`
  * Gets the parental class and a set of helper utilities provided by the hosting application.
  */
 const factory: BlockFactory = (BaseBlockClass, _widgetApi) => {
-  /**
-   *  <weihnachtspaeckchenaktion-christmastree message="world!"></weihnachtspaeckchenaktion-christmastree>
-   */
-  return class WeihnachtspaeckchenaktionChristmastreeBlock extends BaseBlockClass implements BaseBlock {
+  return class WeihnachtspaeckchenBlock extends BaseBlockClass implements BaseBlock {
     private _root: ReactDOM.Root | null = null;
 
     public constructor() {
       super();
     }
 
-    private get props(): WeihnachtspaeckchenaktionChristmastreeProps {
-      const attrs = this.parseAttributes<WeihnachtspaeckchenaktionChristmastreeProps>();
+    private readProps(vorschau = false): WeihnachtspaeckchenProps {
       return {
-        ...attrs,
+        anzeigen: this.getAttribute("anzeigen") ?? undefined,
+        anzahlPaeckchen: this.getAttribute("anzahlpaeckchen") ?? undefined,
         contentLanguage: this.contentLanguage,
+        vorschau,
       };
     }
 
     public renderBlock(container: HTMLElement): void {
       this._root ??= ReactDOM.createRoot(container);
-      this._root.render(<WeihnachtspaeckchenaktionChristmastree {...this.props} />);
+      this._root.render(<Weihnachtspaeckchen {...this.readProps()} />);
+    }
+
+    /** Editor-Vorschau: zeigt das Widget immer an, unabhängig von "Soll die Aktion angezeigt werden?" */
+    public renderBlockInEditor(container: HTMLElement): void {
+      this._root ??= ReactDOM.createRoot(container);
+      this._root.render(<Weihnachtspaeckchen {...this.readProps(true)} />);
     }
 
     /**
@@ -76,14 +79,14 @@ const factory: BlockFactory = (BaseBlockClass, _widgetApi) => {
  * The definition of the block, to let it successful register to the hosting application
  */
 const blockDefinition: BlockDefinition = {
-    name: "weihnachtspaeckchenaktion-christmastree",
-    factory: factory,
-    attributes: widgetAttributes,
-    blockLevel: 'block',
-    configurationSchema: configurationSchema,
-    uiSchema: uiSchema,
-    label: 'Weihnachtspaeckchenaktion Christmastree',
-    iconUrl: icon
+  name: "weihnachtspaeckchen",
+  factory: factory,
+  attributes: widgetAttributes,
+  blockLevel: "block",
+  configurationSchema: configurationSchema,
+  uiSchema: uiSchema,
+  label: "Weihnachtspäckchenaktion",
+  iconUrl: icon,
 };
 
 /**
@@ -92,7 +95,7 @@ const blockDefinition: BlockDefinition = {
 const externalBlockDefinition: ExternalBlockDefinition = {
   blockDefinition,
   author: pkg.author,
-  version: pkg.version
+  version: pkg.version,
 };
 
 /**
