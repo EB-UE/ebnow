@@ -15,8 +15,8 @@ import React, { ReactElement, useEffect, useMemo, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { BaseBlock, BlockAttributes, BlockDefinition, BlockFactory, ExternalBlockDefinition } from "widget-sdk";
 import { configurationSchema, uiSchema } from "./configuration-schema";
-import icon from "../../resources/icon.svg";
-import pkg from "../../package.json";
+import icon from "../resources/icon.svg";
+import pkg from "../package.json";
 
 export interface WeihnachtspaeckchenProps extends BlockAttributes {
   /** "true" blendet das Widget ein, alles andere blendet es aus */
