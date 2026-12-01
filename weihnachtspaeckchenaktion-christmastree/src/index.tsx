@@ -199,7 +199,7 @@ export const Weihnachtspaeckchen = ({
   /* Ungültige oder negative Eingaben zählen als 0, mehr als das Ziel wird auf das Ziel begrenzt */
   const anzahl = useMemo(() => {
     const n = parseInt(anzahlPaeckchen ?? "", 10);
-    return Number.isFinite(n) && n > 0 ? Math.min(n, ziel) : 0;
+    return Number.isFinite(n) && n > 0 ? n : 0;
   }, [anzahlPaeckchen, ziel]);
 
   /* Anzahl der leuchtenden Punkte: proportional zum Fortschritt, beim Ziel alle (inkl. Stern) */
