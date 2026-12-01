@@ -227,7 +227,7 @@ export const Weihnachtspaeckchen = ({
   }, [lichtZiel]);
 
   /* Angezeigter Zählerstand, passend zu den leuchtenden Punkten */
-  const angezeigt = Math.min(anzahl, Math.floor((licht * ziel) / PUNKTE.length));
+  const angezeigt = anzahl;
 
   if (!sichtbar) return null;
 
