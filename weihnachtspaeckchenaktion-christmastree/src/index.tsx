@@ -177,7 +177,7 @@ const PUNKTE: Punkt[] = (() => {
       index++;
     }
   });
-  return result;
+  return result; 
 })();
 
 export const Weihnachtspaeckchen = ({
