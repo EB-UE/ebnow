@@ -85,17 +85,10 @@ const STYLES = `
   margin-top: 12px;
   padding: 8px 16px;
   border-radius: 8px;
-  background: var(--dyn-bg);
-  color: var(--dyn-text);
+  color: white;
+  background-color: #5a2873;
   font-weight: 600;
   text-decoration: none;
-}
-.weihnachts-paeckchen-link:hover {
-  background: var(--sb-content-button-primary-background-hover-color);
-}
-.weihnachts-paeckchen-link:focus-visible {
-  outline: 3px solid #bf2235;
-  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .weihnachts-paeckchen-punkt {
