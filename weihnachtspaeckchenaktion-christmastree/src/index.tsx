@@ -85,13 +85,17 @@ const STYLES = `
   margin-top: 12px;
   padding: 8px 16px;
   border-radius: 8px;
-  background: var(--dyn-bg);
-  color: var(--dyn-text);
+  background: #bf2235;
+  color: #fff;
   font-weight: 600;
   text-decoration: none;
 }
 .weihnachts-paeckchen-link:hover {
-  background: var(--sb-content-button-primary-background-hover-color, #2f123e);
+  background: #a31c2d;
+}
+.weihnachts-paeckchen-link:focus-visible {
+  outline: 3px solid #bf2235;
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .weihnachts-paeckchen-punkt {
@@ -195,7 +199,7 @@ export const Weihnachtspaeckchen = ({
   /* Ungültige oder negative Eingaben zählen als 0, mehr als das Ziel wird auf das Ziel begrenzt */
   const anzahl = useMemo(() => {
     const n = parseInt(anzahlPaeckchen ?? "", 10);
-    return Number.isFinite(n) && n > 0 ? n : 0;
+    return Number.isFinite(n) && n > 0 ? Math.min(n, ziel) : 0;
   }, [anzahlPaeckchen, ziel]);
 
   /* Anzahl der leuchtenden Punkte: proportional zum Fortschritt, beim Ziel alle (inkl. Stern) */
