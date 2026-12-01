@@ -32,6 +32,16 @@ export const configurationSchema: JSONSchema7 = {
       pattern: "^\\d*$",
       default: "0",
     },
+    maxanzahl: {
+      type: "string",
+      title: "Ziel der Aktion (max. Anzahl Päckchen)",
+      pattern: "^\\d*$",
+      default: "90",
+    },
+    beitraglink: {
+      type: "string",
+      title: "Link zum EBnow-Beitrag",
+    },
   },
 };
 
@@ -46,6 +56,14 @@ export const uiSchema: UiSchema = {
   },
   anzahlpaeckchen: {
     "ui:placeholder": "z. B. 42",
-    "ui:help": "Aktuelle Anzahl der gesammelten Päckchen (nur ganze Zahlen). Ziel sind 90 Päckchen.",
+    "ui:help": "Aktuelle Anzahl der gesammelten Päckchen (nur ganze Zahlen).",
+  },
+  maxanzahl: {
+    "ui:placeholder": "z. B. 90",
+    "ui:help": "Ziel der Aktion (nur ganze Zahlen). Leer oder ungültig: 90.",
+  },
+  beitraglink: {
+    "ui:placeholder": "https://...",
+    "ui:help": "Optional. Wird als Button unter der Aktion angezeigt.",
   },
 };
