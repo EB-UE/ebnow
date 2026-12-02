@@ -85,7 +85,7 @@ const STYLES = `
   margin-top: 12px;
   padding: 8px 16px;
   border-radius: 8px;
-  color: white;
+  color: white !important;
   background-color: #5a2873;
   font-weight: 600;
   text-decoration: none;
